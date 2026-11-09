@@ -69,6 +69,15 @@
 - Copy every file the skill ships with into both locations; provider-specific files (for example `agents/openai.yaml` for Codex) may be kept only in the matching provider's copy.
 - After installing, verify both copies exist and report both paths.
 
+## Autonomous Tool Selection and Installation
+
+- For every task, decide which available tool, skill, MCP server, connector, or program best fits the job, and use it automatically without asking first.
+- When it clearly improves quality, speed, or results, you may install programs, packages, CLIs, skills, MCP servers, and related files without asking first.
+- Prefer official and trusted sources. Install under `D:` whenever possible.
+- Still ask first for anything paid, anything that needs administrator rights or changes system-wide settings, anything that weakens security, or anything that sends private data to a new external service.
+- This permission does not override the other rules in this file (Execution Scope, Computer and GUI Access, Git Publishing Safety, Salesforce Organization Isolation).
+- At the end of the response, briefly list what was installed and where.
+
 ## Cross-Provider Instruction Synchronization
 
 - Keep `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md` synchronized. Whenever instructions in either file are added, removed, or changed, immediately apply the same instruction changes to the other file.
