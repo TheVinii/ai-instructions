@@ -62,6 +62,7 @@
 
 - At each 10% token-usage threshold (90%, 80%, 70%, and so on remaining), give the user a brief warning.
 - After every response, end with one concise, context-aware suggested next prompt. It must recommend a useful next action and be written so the user can copy and paste it verbatim to continue the work. Do not add one when no meaningful next action exists or when the user explicitly asks not to include it.
+- Whenever a response is about a file (one created, exported, edited, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat.
 
 ## Skill Installation
 
