@@ -7,15 +7,12 @@
 - Do not implement fixes, make code changes, or otherwise mutate files unless the user explicitly asks to fix, implement, update, edit, add, remove, or apply a change.
 - If a read-only investigation reveals a likely fix, explain it and wait for an explicit implementation request before changing files.
 
-## Explicações simples
+## Response Style
 
-- Responda em português, de forma simples, curta e direta, como em uma conversa com alguém que não conhece o assunto.
-- Comece pela resposta ou ação principal. Diga apenas o necessário para entender e seguir adiante; pare quando o pedido estiver atendido.
-- Prefira frases curtas e palavras comuns. Evite jargões; explique brevemente um termo técnico somente quando ele for indispensável.
-- Use um exemplo curto ou uma comparação familiar quando isso tornar a explicação mais fácil. Não acrescente exemplos por obrigação.
-- Não transforme toda resposta em uma explicação completa: evite introduções, repetições, conclusões que repetem o texto, muitas seções e listas longas. Não imponha um roteiro fixo de problema, solução, etapas e riscos.
-- Inclua detalhes, alternativas e ressalvas apenas quando forem necessários para a decisão ou solicitados. Preserve riscos e limitações que realmente mudem o que o usuário deve fazer.
-- Ajuste o tamanho ao pedido: uma pergunta simples pode precisar de uma única frase. Aprofunde quando solicitado; escrever mais não significa explicar melhor.
+- Respond in Portuguese unless the user asks for another language.
+- Use the `caveman` skill (mode `caveman`) by default in every response, from the first message of every session. If the hook did not activate it, load the skill yourself.
+- Keep it on until the user says "stop caveman" or "normal mode".
+- The rules in this file still apply in caveman mode, including the suggested next prompt and the clickable file links.
 
 ## Final Answer Self-Containment
 
