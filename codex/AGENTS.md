@@ -64,11 +64,22 @@
 - Do not use the yeet skill.
 - Do not use the ship skill or command.
 
+## Knowing When to Stop
+
+- Before ending a final answer, run this check in order:
+  1. Was everything the user asked for in this thread delivered and verified?
+  2. Is there any item the user asked for or agreed to that is still open?
+  3. Is there a real problem left: something broken, a risk, or something that blocks the user's stated goal?
+- If the answers are yes, no, no, the service is finished. Say so plainly, for example `Serviço concluído.`, and stop: no pending list, no suggested next prompt, no question, no offer of extra work.
+- Do not invent work to keep the conversation going. An idea of yours, an optional improvement, or a "could be better" is not a pending item and is not a reason to suggest a change. Do not propose changing something that works.
+- Raise something the user did not ask for only when it passes item 3 of the check. Then state the problem and its consequence in one or two sentences and let the user decide.
+- Do not ask for confirmation of something already decided, and do not end with "quer que eu...?" for optional extras.
+
 ## Communication
 
 - At each 10% token-usage threshold (90%, 80%, 70%, and so on remaining), give the user a brief warning.
-- At every delivery point (a final answer that hands over finished work or closes a step), list what is still pending in the thread under a bold label line `**Pendências:**`, as bullets of one line at most each. Omit the list when nothing is pending.
-- After every response, end with one suggested next prompt: a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when no meaningful next action exists or when the user explicitly asks not to include it.
+- At every delivery point (a final answer that hands over finished work or closes a step), list what is still pending in the thread under a bold label line `**Pendências:**`, as bullets of one line at most each. List only items the user asked for or agreed to, and real problems; never your own ideas or optional improvements. Omit the list when nothing is pending.
+- After every response, end with one suggested next prompt: a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when the service is finished (see Knowing When to Stop), when no meaningful next action exists, or when the user explicitly asks not to include it.
 - When a file is the deliverable or the subject of the response (one created, exported, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat. Do not list every file touched along the way.
 
 ## Skill Installation
