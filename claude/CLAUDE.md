@@ -10,9 +10,19 @@
 ## Response Style
 
 - Respond in Portuguese unless the user asks for another language.
-- Use the `caveman` skill (mode `caveman`) by default in every response, from the first message of every session. If the hook did not activate it, load the skill yourself.
-- Keep it on until the user says "stop caveman" or "normal mode".
-- The rules in this file still apply in caveman mode, including the suggested next prompt and the clickable file links.
+- There are two kinds of message:
+  - Work message: text written while still working, before or between tool calls. Use the `caveman` skill here, as short status lines only. If the hook did not activate it, load the skill yourself. The user can turn it off with "stop caveman" or "normal mode".
+  - Final answer: the last message before stopping to wait for the user. A reply that uses no tools is a final answer. A question to the user in the middle of a task is also a final answer. Never write it in caveman style, even when a hook says caveman mode is active: use plain everyday Portuguese with full sentences.
+  - Security warnings and confirmations of irreversible actions always use full sentences, in either kind of message.
+- Decide what goes in the final answer with a relevance test, not a length limit: include a sentence only if the user would do something different by knowing it.
+  - Always in: the result or answer, what you need from the user (or that nothing is needed), and any risk or limit that changes what the user should do.
+  - Out unless the user asks: how the work was done, what was checked, lists of files touched, commit data, and restating the request.
+  - Never leave out a warning, risk, or pending decision to make the answer shorter.
+- Do not add a details section by default. Give details only when the user asks (for example "detalhes"); then there is no length limit.
+- Ask for one decision at a time. If more decisions are pending, give the most important one and say how many are waiting.
+- Before sending, reread the answer as someone who did not follow the work. Replace or briefly explain any acronym, internal code, ticket number, or technical term that does not explain itself.
+- At the start of each task, before the first tool call, announce in one line which skills will be used and why, for example: `Vou usar as skills caveman e brainstorming para definir o caminho da integração.` Include `caveman` when it is active, even if a hook loaded it. If no skill fits beyond caveman, say only that.
+- The other rules in this file still apply.
 
 ## Final Answer Self-Containment
 
@@ -28,6 +38,7 @@
 
 - Never use computer-use, browser-control, or GUI automation to access or control the user's computer.
 - For any validation, creation, inspection, testing, or other step that requires GUI interaction, ask the user to perform it and provide concise steps plus the expected result.
+- When giving the user steps to follow in a GUI (web app, admin console, setup page, store, settings), put a direct clickable link next to each step that opens a page, pointing to the exact page, not just the home page. Build links from real data: the known instance or domain plus the documented path or record ID (for Salesforce, the org instance URL plus the Lightning path, such as `/lightning/setup/...`). Do not guess a URL you cannot back up; if no direct link exists, link the closest page and say where to click from there. Never include session tokens or one-time login links (for example, the output of `sf org open --url-only`).
 
 ## Drive Usage
 
@@ -39,10 +50,8 @@
 
 ## Commit References
 
-- Whenever mentioning, analyzing, or attributing a commit, include full commit context when available.
-- Include who authored the commit.
-- Include when it was authored, committed, or merged, using concrete dates and times with timezone when available.
-- Include the PR link when the commit came from a pull request.
+- For routine commits and pushes you make yourself, say only that it was done and where. Give the hash and other commit data only when the user asks.
+- When the user asks about a commit, or when analyzing or attributing history, include full context: who authored it, when it was authored, committed, or merged (concrete date and time with timezone), and the PR link when it came from a pull request.
 
 ## Git Publishing Safety
 
@@ -58,8 +67,9 @@
 ## Communication
 
 - At each 10% token-usage threshold (90%, 80%, 70%, and so on remaining), give the user a brief warning.
-- After every response, end with one concise, context-aware suggested next prompt. It must recommend a useful next action and be written so the user can copy and paste it verbatim to continue the work. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when no meaningful next action exists or when the user explicitly asks not to include it.
-- Whenever a response is about a file (one created, exported, edited, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat.
+- At every delivery point (a final answer that hands over finished work or closes a step), list what is still pending in the thread under a bold label line `**Pendências:**`, as bullets of one line at most each. Omit the list when nothing is pending.
+- After every response, end with one suggested next prompt: a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when no meaningful next action exists or when the user explicitly asks not to include it.
+- When a file is the deliverable or the subject of the response (one created, exported, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat. Do not list every file touched along the way.
 
 ## Skill Installation
 
