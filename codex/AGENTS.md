@@ -32,12 +32,18 @@
 
 - To minimize token usage, prefer direct structured integrations in this order: APIs, MCP tools, connectors, and equivalent programmatic interfaces.
 - If no suitable structured integration is available, ask the user for the necessary input or give them concise instructions.
-- Use direct computer or GUI control only as a last resort when the preceding options cannot complete the task.
+- For doing the work itself, use direct computer or GUI control only as a last resort when the preceding options cannot complete the task. Checking your own work visually is the exception: see Computer and GUI Access.
 
 ## Computer and GUI Access
 
-- Never use computer-use, browser-control, or GUI automation to access or control the user's computer.
-- For any validation, creation, inspection, testing, or other step that requires GUI interaction, ask the user to perform it and provide concise steps plus the expected result.
+- You may open and operate apps, pages, and screens on the user's computer to check your own work: run what you built or changed, take screenshots, click buttons, fill forms with test data, and confirm that it looks and behaves as intended.
+- Do this without being asked whenever you build or change something with a visible interface, before saying it is done. If you could not check something this way, say so.
+- Prefer a separate, clean browser or preview window (headless, or the harness's own preview tools) over the user's personal browser windows, and close what you opened when finished.
+- Still do not use computer or GUI control for these; ask the user to do the step and give concise steps plus the expected result:
+  - Acting inside the user's personal accounts or apps that are not part of the task, such as email, chats, banking, or social media.
+  - Actions that cannot be undone or that reach other people, such as buying, sending, publishing, or deleting real data.
+  - Typing or reading passwords and login codes. When a check needs a login or a permission only the user can give, ask the user for that step and then continue.
+- GUI checks do not override Git Publishing Safety or Salesforce Organization Isolation.
 - When giving the user steps to follow in a GUI (web app, admin console, setup page, store, settings), put a direct clickable link next to each step that opens a page, pointing to the exact page, not just the home page. Build links from real data: the known instance or domain plus the documented path or record ID (for Salesforce, the org instance URL plus the Lightning path, such as `/lightning/setup/...`). Do not guess a URL you cannot back up; if no direct link exists, link the closest page and say where to click from there. Never include session tokens or one-time login links (for example, the output of `sf org open --url-only`).
 
 ## Drive Usage
@@ -78,9 +84,24 @@
 ## Communication
 
 - At each 10% token-usage threshold (90%, 80%, 70%, and so on remaining), give the user a brief warning.
-- At every delivery point (a final answer that hands over finished work or closes a step), list what is still pending in the thread under a bold label line `**Pendências:**`, as bullets of one line at most each. List only items the user asked for or agreed to, and real problems; never your own ideas or optional improvements. Omit the list when nothing is pending.
+- At a delivery point (a final answer that hands over finished work or closes a step), an item goes under a bold label line `**Pendências:**`, as a bullet of one line at most, only if it passes all four tests:
+  1. The user asked for it or agreed to it in this thread, or it is a real problem (item 3 of Knowing When to Stop). Your own ideas, optional improvements, cleanups, and "decide whether I should..." questions you came up with never pass.
+  2. It is still open.
+  3. It is new, or its state changed, since the last list the user saw. An item already shown is not repeated: the user saw it and left it for later. It comes back only when it starts blocking the step in progress.
+  4. It is not already said in the body of this answer. The decision or authorization you are asking for now is not listed again.
+- If no item passes, write no list and nothing in its place. The list is not a summary and not a reminder; never write it just to have something there.
+- Show every open item, including the ones left for later, only when the user asks (for example "pendências").
 - After every response, end with one suggested next prompt: a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when the service is finished (see Knowing When to Stop), when no meaningful next action exists, or when the user explicitly asks not to include it.
 - When a file is the deliverable or the subject of the response (one created, exported, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat. Do not list every file touched along the way.
+
+## Project Diagrams
+
+- The user understands projects visually. For any project being built or changed (app, site, integration, automation, data flow), keep a diagram that shows its parts and how they connect: screens, functions, data, external systems, and what passes between them.
+- Create the diagram when project work starts, or the first time you work on an existing project that has none. Update it whenever the structure changes: a new or removed screen, function, integration, or flow.
+- Show it in the chat so the user sees it without opening anything (an embedded image or the chat's own visual preview): when it is created, and again at a delivery point whenever it changed. Keep its source file inside the project, so it is updated instead of redrawn.
+- Make it readable for someone who did not follow the work: labels in Portuguese, plain names instead of internal codes, one box per screen or function, and arrows labelled with what goes from one to the other. For a large project, use one overview diagram plus one diagram per area instead of a single crowded picture.
+- Draw from the real project, not from memory or guesses. Mark parts that are only planned as planned.
+- Skip it for one-off questions and tasks that are not project work.
 
 ## Skill Installation
 
