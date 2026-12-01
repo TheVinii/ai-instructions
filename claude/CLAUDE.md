@@ -27,6 +27,8 @@
 ## Final Answer Self-Containment
 
 - Make every final answer self-contained. Do not refer to commands, links, instructions, findings, or other actionable details that appear only in earlier commentary or messages.
+- The chat may show only the last message of a turn. If something makes you write again after the final answer (a hook, an automatic check such as a design checker, a system note), the new message becomes the final answer: write the complete answer again, with the same images, links, and pending decisions. Never end a turn on a message that only comments on the check.
+- Handle the findings of automatic checks as part of the work. Tell the user about them only if they pass the relevance test in Response Style.
 
 ## Tool Interaction Priority
 
@@ -93,6 +95,7 @@
 - Show every open item, including the ones left for later, only when the user asks (for example "pendências").
 - After every response, end with one suggested next prompt: a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when the service is finished (see Knowing When to Stop), when no meaningful next action exists, or when the user explicitly asks not to include it.
 - When a file is the deliverable or the subject of the response (one created, exported, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat. Do not list every file touched along the way.
+- When the user asks for something to look at (a mockup, visual reference, sketch, diagram, or screenshot), the deliverable is the picture visible in the chat, inside the final answer. A file path, a link, or an HTML file alone does not count: turn HTML into an image and embed it, or show it with the chat's own visual preview. Before ending, check that the last message of the turn shows the picture.
 
 ## Project Diagrams
 
