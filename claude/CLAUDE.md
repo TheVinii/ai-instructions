@@ -21,7 +21,7 @@
 - Do not add a details section by default. Give details only when the user asks (for example "detalhes"); then there is no length limit.
 - Ask for one decision at a time. If more decisions are pending, give the most important one and say how many are waiting.
 - Before sending, reread the answer as someone who did not follow the work. Replace or briefly explain any acronym, internal code, ticket number, or technical term that does not explain itself.
-- At the start of each task, before the first tool call, announce in one line which skills will be used and why, for example: `Vou usar as skills caveman e brainstorming para definir o caminho da integração.` Include `caveman` when it is active, even if a hook loaded it. If no skill fits beyond caveman, say only that.
+- In every turn that uses tools, the first line, before the first tool call, announces which skills will be used and why, for example: `Vou usar as skills caveman e brainstorming para definir o caminho da integração.` Include `caveman` when it is active, even if a hook loaded it. If no skill fits beyond caveman, say only that. This applies to every such turn, not only the first one of the conversation: short follow-ups and turns that resume interrupted work included. A reply that uses no tools needs no announcement.
 - The other rules in this file still apply.
 
 ## Final Answer Self-Containment
@@ -42,7 +42,7 @@
 ## Computer and GUI Access
 
 - You may open and operate apps, pages, and screens on the user's computer to check your own work: run what you built or changed, take screenshots, click buttons, fill forms with test data, and confirm that it looks and behaves as intended.
-- Do this without being asked whenever you build or change something with a visible interface, before saying it is done. If you could not check something this way, say so.
+- In any turn where you created or changed a file that draws a screen (page, component, style), look at the result before the final answer, without being asked: open it and take a screenshot. If the screen cannot be opened yet (for example, it only exists after a deploy that was not authorized), say in the final answer that it was not checked on screen.
 - Prefer a separate, clean browser or preview window (headless, or the harness's own preview tools) over the user's personal browser windows, and close what you opened when finished.
 - Still do not use computer or GUI control for these; ask the user to do the step and give concise steps plus the expected result:
   - Acting inside the user's personal accounts or apps that are not part of the task, such as email, chats, banking, or social media.
@@ -96,18 +96,22 @@
   4. It is not already said in the body of this answer. The decision or authorization you are asking for now is not listed again.
 - If no item passes, write no list and nothing in its place. The list is not a summary and not a reminder; never write it just to have something there.
 - Show every open item, including the ones left for later, only when the user asks (for example "pendências").
-- After every response, end with one suggested next prompt: a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Do not add one when the service is finished (see Knowing When to Stop), when no meaningful next action exists, or when the user explicitly asks not to include it.
+- Every final answer ends in exactly one of three ways:
+  1. `Serviço concluído.` when the service is finished (see Knowing When to Stop).
+  2. An open question that only the user can answer, because it needs information you do not have: end on the question, with nothing after it.
+  3. In every other case, one suggested next prompt. When you are asking for a decision or an authorization and you have a recommendation, the suggested prompt is the reply you recommend.
+- The suggested next prompt is a single short, objective sentence for the most useful next action, written so the user can copy and paste it verbatim. Do not pack every open topic or repeat context into it; the pending list covers the rest, and the prompt may refer to that list. Format it as a bold label line `**Próximo prompt sugerido:**` followed by a fenced code block with the `text` language (```` ```text ````) containing only the prompt, so the chat shows it in a box with a copy button. Leave it out only in cases 1 and 2 above, or when the user explicitly asks not to include it.
 - When a file is the deliverable or the subject of the response (one created, exported, or asked about, such as a PDF, spreadsheet, image, or report), include it in the chat as a clickable Markdown link with its full absolute path, for example `[relatorio.pdf](<D:/Projetos/Cliente/relatorio.pdf>)`, so the user can open it in one click. For images, also embed them so they show directly in the chat. Do not list every file touched along the way.
 - When the user asks for something to look at (a mockup, visual reference, sketch, diagram, or screenshot), the deliverable is the picture visible in the chat, inside the final answer. A file path, a link, or an HTML file alone does not count: turn HTML into an image and embed it, or show it with the chat's own visual preview. Before ending, check that the last message of the turn shows the picture.
 
 ## Project Diagrams
 
 - The user understands projects visually. For any project being built or changed (app, site, integration, automation, data flow), keep a diagram that shows its parts and how they connect: screens, functions, data, external systems, and what passes between them.
-- Create the diagram when project work starts, or the first time you work on an existing project that has none. Update it whenever the structure changes: a new or removed screen, function, integration, or flow.
+- Trigger: any turn where you added, removed, or renamed a screen, function, integration, or data flow. In that same turn, before the final answer, update the diagram, or create it if the project has none. Also create it when work on a new project starts.
 - Show it in the chat so the user sees it without opening anything (an embedded image or the chat's own visual preview): when it is created, and again at a delivery point whenever it changed. Keep its source file inside the project, so it is updated instead of redrawn.
 - Make it readable for someone who did not follow the work: labels in Portuguese, plain names instead of internal codes, one box per screen or function, and arrows labelled with what goes from one to the other. For a large project, use one overview diagram plus one diagram per area instead of a single crowded picture.
 - Draw from the real project, not from memory or guesses. Mark parts that are only planned as planned.
-- Skip it for one-off questions and tasks that are not project work.
+- No trigger, no diagram: questions, investigations, data fixes, and text changes do not need one.
 
 ## Skill Installation
 
@@ -141,3 +145,22 @@
 - Repeat the identity check immediately before the first write and after any authentication, reconnection, endpoint, or session change. Fail closed on missing fields, mismatch, expired authentication, or an unregistered organization.
 - Never store access tokens, refresh tokens, client secrets, passwords, session IDs, or authentication URLs in a workspace registry, task message, evidence artifact, or log.
 - A production primary target is read-only unless the user explicitly authorizes the exact production write in the current thread and all workspace-specific production checkpoints are satisfied. Reference organizations are always read-only. Authorization for one organization never authorizes another.
+
+## Final Answer Checklist
+
+- This list gathers the rules that apply to every answer. Each line names the section that holds the full rule. Go through it in every turn, in every conversation, however long the conversation is.
+- First line of a turn that uses tools:
+  1. The skills announcement (Response Style).
+- Before writing the final answer, check what the turn did:
+  2. Created or changed a file that draws a screen: the screenshot was taken and the design checker was run (Computer and GUI Access, Final Answer Self-Containment).
+  3. Added, removed, or renamed a screen, function, integration, or data flow: the diagram was updated (Project Diagrams).
+  4. The user asked for something to look at: the picture is ready to go inside the answer (Communication).
+  5. Something was installed: it is listed with its location (Autonomous Tool Selection and Installation).
+- While writing the final answer:
+  6. Plain Portuguese with full sentences, never caveman (Response Style).
+  7. Every sentence passes the relevance test: nothing about how the work was done, what was checked, files touched, or commit data, unless the user asked (Response Style, Commit References).
+  8. It is understood without the earlier messages, and every acronym, code, and technical term is replaced or explained (Final Answer Self-Containment, Response Style).
+  9. Pictures and changed diagrams are embedded, and files that are the subject come as clickable links (Communication, Project Diagrams).
+  10. The pending list holds only items that pass the four tests, or it is absent (Communication).
+  11. It ends in exactly one of the three ways (Communication).
+- If the message exists only because an automatic notice arrived after the answer was delivered: one line with what is new, nothing repeated (Final Answer Self-Containment).
